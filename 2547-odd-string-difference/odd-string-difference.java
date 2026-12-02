@@ -1,34 +1,25 @@
 class Solution {
     public String oddString(String[] words) {
-        HashMap<String,Integer> map=new HashMap<>();
-         for(int i=0;i<words.length;i++){
-            String key="";
-              for(int j=0;j<words[i].length()-1;j++){
-              int diff=words[i].charAt(j+1)-words[i].charAt(j);
-                     key=key+diff+"#";
-              }
-            if(map.containsKey(key)){
-                map.put(key,map.get(key)+1);
-            }else {
-            map.put(key,1);
-         } 
-         } 
-         for(int i=0;i<words.length;i++){
-            String key="";
-            for(int j=0;j<words[i].length()-1;j++) {
-                int diff=words[i].charAt(j+1)-words[i].charAt(j);
-                key=key+diff+"#";
-            }
-            if(map.get(key)==1){
-                return words[i];
-            }
-         } 
-         return "";
-    }
-    public static void main(String args[]){
-        Solution sol=new Solution();
-        String words[]={"abc","bob","ccc","ddd"};
-        String ans=sol.oddString(words);
-        System.out.println(ans);
+       int alldiff[][]=new int[words.length][words[0].length()-1];
+       for(int i=0;i<words.length;i++){
+        String str=words[i];
+        for(int j=0;j<str.length()-1;j++){
+            int diff=str.charAt(j+1)-str.charAt(j);
+            alldiff[i][j]=diff;
         }
+       }
+         int count=0;
+         for(int i=0;i<alldiff.length;i++){
+            count=0;
+            for(int j=0;j<alldiff.length;j++){
+            if(Arrays.equals(alldiff[i],alldiff[j])) {
+                count++;
+            }
+         }
+         if(count==1){
+            return words[i];
+         }
+    }
+    return "";
+}
     }
